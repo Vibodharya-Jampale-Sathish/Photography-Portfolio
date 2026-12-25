@@ -1,0 +1,9 @@
+{
+  "name": "photography-portfolio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "portfolio", "database_id": "271f7bdb-bf74-4991-af32-de48b1d46256", "migrations_dir": "migrations", "preview_database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}
