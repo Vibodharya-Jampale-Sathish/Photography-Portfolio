@@ -271,7 +271,7 @@ export function admin({ settings }) {
 
   <section aria-labelledby="h-wall">
     <h2 id="h-wall">On the wall <span id="count"></span></h2>
-    <p class="hint">Drag to reorder, or use the arrows. Changes to captions save when you leave the field.</p>
+    <p class="hint">Drag to reorder, or use the arrows. Captions save as you type; wait for “Saved ✓” under the box.</p>
     <p class="status" id="wall-status" role="status"></p>
     <ul id="list"></ul>
   </section>

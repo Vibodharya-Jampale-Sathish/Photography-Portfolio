@@ -76,11 +76,28 @@ function item(photo, index) {
   const patch = (values) => api(`photos/${photo.id}`, { method: 'PATCH', json: values });
   const text = (key, label, className = '', extra = {}) => {
     const input = el('input', { value: photo[key], ...extra });
-    input.addEventListener('change', () => change(async () => {
-      await patch({ [key]: input.value });
-      photo[key] = input.value;
-    }));
-    return el('label', { className }, label, input);
+    // Saves after a pause in typing as well as on leaving the field, and says so right underneath.
+    const note = el('small', { role: 'status' });
+    let timer;
+    let queue = Promise.resolve();
+    const save = () => {
+      clearTimeout(timer);
+      queue = queue.then(async () => {
+        const value = input.value;
+        if (value === photo[key]) return;
+        note.textContent = 'Saving…';
+        try {
+          await patch({ [key]: value });
+          photo[key] = value;
+          note.textContent = 'Saved ✓';
+        } catch (error) {
+          note.textContent = `Not saved: ${error.message}`;
+        }
+      });
+    };
+    input.addEventListener('input', () => { note.textContent = ''; clearTimeout(timer); timer = setTimeout(save, 900); });
+    input.addEventListener('change', save);
+    return el('label', { className }, label, input, note);
   };
   const toggle = (key, label) => {
     const box = el('input', { type: 'checkbox', checked: Boolean(photo[key]) });
