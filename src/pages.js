@@ -201,7 +201,8 @@ export function about({ settings, photos, origin }) {
     <img src="/media/${p.key_sm}" srcset="${srcset(p)}" sizes="(max-width: 900px) 60vw, 26vw" width="${p.width}" height="${p.height}" alt="${esc(p === portrait ? p.alt || settings.name : altText(p))}">
   </figure>`;
 
-  const ribbon = chapters.map((c) => `<span>${esc(c.title)}</span>`).join('');
+  // The moving band reads out the words from "Under your name".
+  const ribbon = settings.roles.split(',').map((r) => r.trim()).filter(Boolean).map((r) => `<span>${esc(r)}</span>`).join('');
 
   const body = `<article class="about">
   <header class="intro${prints.length ? '' : ' alone'}">
@@ -293,7 +294,7 @@ export function admin({ settings }) {
     <form id="settings">
       ${field('name', 'Name')}
       ${field('tagline', 'Line above your work')}
-      ${field('roles', 'Under your name', 'text', 'Separate with commas.')}
+      ${field('roles', 'Under your name', 'text', 'Separate with commas. Also used for the moving words on the About page.')}
       <label class="wide">Biography<textarea name="bio" rows="8" maxlength="${SETTING_FIELDS.bio}"></textarea><small>Leave a blank line between paragraphs.</small></label>
       ${field('email', 'Contact email', 'email', 'Shown publicly.')}
       ${field('instagram', 'Instagram handle')}
