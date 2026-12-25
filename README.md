@@ -41,6 +41,10 @@ Then `npm run dev` and open http://localhost:8787
 - After any change: `npm run deploy`
 - New password: `npx wrangler secret put ADMIN_PASSWORD`
 
+## Publishing from GitHub
+
+Cloudflare Workers Builds watches the `main` branch: every push publishes the site, using `npm run deploy` as the deploy command. Photos and text added in the studio don't need a push.
+
 ## Your own domain
 
 Buy one (Cloudflare sells them at cost), then in the dashboard open the Worker,
